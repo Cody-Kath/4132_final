@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bdm0pt3cq1cot"]
+
+[ext_resource type="Texture2D" uid="uid://cewpsfd5sg5it" path="res://Assets/Props/PNG/sprBoulder.png" id="1_gra7m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gra7m"]
+radius = 7.0
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1790385574]
+
+[node name="SprBoulder" type="Sprite2D" parent="." unique_id=322749231]
+texture = ExtResource("1_gra7m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=45169265]
+shape = SubResource("CircleShape2D_gra7m")

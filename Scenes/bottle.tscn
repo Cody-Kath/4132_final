@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://u33cpua2fgis"]
+
+[ext_resource type="Script" uid="uid://cehr4wy8iaqx5" path="res://Scenes/bottle.gd" id="1_6a73h"]
+[ext_resource type="Texture2D" uid="uid://chse172uaie41" path="res://Assets/Props/PNG/sprFancyPot.png" id="1_35es5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_35es5"]
+radius = 7.071068
+
+[node name="Bottle" type="Node2D" unique_id=1621350700]
+script = ExtResource("1_6a73h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1996297934]
+texture = ExtResource("1_35es5")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1840539911]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1249356951]
+shape = SubResource("CircleShape2D_35es5")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

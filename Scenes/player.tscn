@@ -16,6 +16,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [1]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/CollisionPolygon2D:polygon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedVector2Array()]
+}
 
 [sub_resource type="Animation" id="Animation_tx1dd"]
 resource_name = "attack_down"
@@ -32,6 +44,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [31, 32, 33, 34]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/CollisionPolygon2D:polygon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [PackedVector2Array(-11, 2, -23, 2, -26, 2, -26, 6, -11, 6), PackedVector2Array(-9, 8, -21, 17, -17, 21, -7, 10), PackedVector2Array(-2, 9, -2, 24, 2, 24, 2, 9), PackedVector2Array(8, 6, 21, 18, 18, 21, 5, 9), PackedVector2Array()]
 }
 
 [sub_resource type="Animation" id="Animation_gymyn"]
@@ -50,6 +74,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [103, 104, 105, 108]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/CollisionPolygon2D:polygon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [PackedVector2Array(-2, -11, -2, -25, 2, -25, 2, -11), PackedVector2Array(-11, -1, -22, -11, -19, -14, -8, -3), PackedVector2Array(-11, 5, -25, 5, -25, 1, -11, 1), PackedVector2Array(-11, 9, -21, 18, -18, 21, -8, 11), PackedVector2Array()]
+}
 
 [sub_resource type="Animation" id="Animation_pu2lt"]
 resource_name = "attack_right"
@@ -67,6 +103,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [79, 80, 81, 84]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/CollisionPolygon2D:polygon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [PackedVector2Array(-2, -11, -2, -25, 2, -25, 2, -11), PackedVector2Array(7, -2, 18, -14, 21, -11, 9, 1), PackedVector2Array(11, 3, 25, 3, 25, 7, 11, 7), PackedVector2Array(9, 11, 12, 9, 21, 19, 19, 21), PackedVector2Array()]
+}
 
 [sub_resource type="Animation" id="Animation_ukyrk"]
 resource_name = "attack_up"
@@ -83,6 +131,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [55, 56, 57, 58]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/CollisionPolygon2D:polygon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [PackedVector2Array(12, 2, 24, 2, 24, 7, 12, 7), PackedVector2Array(3, -8, 18, -20, 21, -16, 9, -2), PackedVector2Array(-2, -11, -2, -25, 2, -25, 2, -11), PackedVector2Array(-21, -19, -18, -22, -9, -12, -12, -9), PackedVector2Array()]
 }
 
 [sub_resource type="Animation" id="Animation_cvnsp"]
@@ -365,9 +425,22 @@ frame = 1
 libraries/ = SubResource("AnimationLibrary_tx1dd")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=725038514]
+callback_mode_discrete = 1
 tree_root = SubResource("AnimationNodeBlendTree_vfarp")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/StateMachine/AttackState/blend_position = Vector2(-0.0028449297, -0.19402981)
 parameters/StateMachine/MoveState/RunState/blend_position = Vector2(0.040566683, 0.74545455)
 parameters/StateMachine/MoveState/StandState/blend_position = Vector2(-0.18866712, -0.15244758)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1724812299]
+zoom = Vector2(1.5, 1.5)
+process_callback = 0
+position_smoothing_enabled = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=794089368]
+polygon = PackedVector2Array(0, 10, -9, 0, 0, -10, 9, 0)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=942870850]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1496498883]

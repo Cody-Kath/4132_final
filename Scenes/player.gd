@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 100.0
+const SPEED = 80.0
 var input_vector = Vector2.ZERO
 
 @onready var animation_tree: AnimationTree = $AnimationTree
